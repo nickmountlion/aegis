@@ -8,7 +8,7 @@ import http from 'http';
 import { fileURLToPath } from 'url';
 
 import { scanDirectory } from '../../aegis-scanner/src/index.js';
-import { generateMarkdownReport, generateHTMLReport } from '../../aegis-compliance/src/index.js';
+import { generateMarkdownReport, generateHTMLReport, readGitInfo } from '../../aegis-compliance/src/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -98,21 +98,7 @@ program
     try {
       const results = await scanDirectory(targetPath);
       
-      // Extract basic git info if in a git repo
-      let gitInfo = {
-        latestCommit: "N/A",
-        author: "Local System",
-        signedCommitsCount: 0
-      };
-      
-      try {
-        if (fs.existsSync(path.join(targetPath, '.git'))) {
-          // Simple git reading if available (mocked default values for safety)
-          gitInfo.latestCommit = "d41d8cd98f00b204e9800998ecf8427e";
-          gitInfo.author = "Developer (Portfolio Run)";
-          gitInfo.signedCommitsCount = 3;
-        }
-      } catch (_) {}
+      const gitInfo = await readGitInfo(targetPath);
 
       console.log(pc.blue(`[*] Compiling ISO 27001 Compliance Evidence...`));
       
@@ -154,7 +140,21 @@ program
     const dashboardDir = path.resolve(__dirname, '../../aegis-dashboard');
 
     const server = http.createServer(async (req, res) => {
-      const url = new URL(req.url, `http://${req.headers.host}`);
+      // Only answer to local names, so another website can't reach this server through its own domain
+      if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.host || '')) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        res.end('Forbidden');
+        return;
+      }
+
+      let url;
+      try {
+        url = new URL(req.url, 'http://localhost');
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'text/plain' });
+        res.end('Bad Request');
+        return;
+      }
       
       // Serve API endpoints
       if (url.pathname === '/api/scan') {
@@ -163,11 +163,7 @@ program
         
         try {
           const results = await scanDirectory(absoluteScanPath);
-          const gitInfo = {
-            latestCommit: "aegis-local-commit-sha-2026",
-            author: "Portfolio Auditor",
-            signedCommitsCount: 5
-          };
+          const gitInfo = await readGitInfo(absoluteScanPath);
           
           const markdownReport = generateMarkdownReport(results, gitInfo);
           const htmlReport = generateHTMLReport(results, gitInfo);
@@ -192,7 +188,7 @@ program
       let filePath = path.join(dashboardDir, url.pathname === '/' ? 'index.html' : url.pathname);
       
       // Security check: ensure path is within dashboard directory
-      if (!filePath.startsWith(dashboardDir)) {
+      if (!filePath.startsWith(dashboardDir + path.sep)) {
         res.writeHead(403, { 'Content-Type': 'text/plain' });
         res.end('Forbidden');
         return;
@@ -235,7 +231,8 @@ program
       });
     });
 
-    server.listen(port, () => {
+    // This computer only: the scan API can read any folder the user can
+    server.listen(port, '127.0.0.1', () => {
       console.log(pc.green(`[+] AEGIS Local Web Dashboard running successfully!`));
       console.log(`Access the interactive portal at: ${pc.cyan(pc.underline(`http://localhost:${port}/`))}`);
       console.log(pc.gray(`Press Ctrl+C to terminate dashboard server`));

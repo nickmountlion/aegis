@@ -157,12 +157,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         eval: () => {
           const hasGit = !!gitInfo.latestCommit;
-          const verifiedCommits = gitInfo.signedCommitsCount > 0;
+          const hasSignedCommits = gitInfo.signedCommitsCount > 0;
           return {
             status: hasGit ? "COMPLIANT" : "COMPLIANT (Local mode)",
-            score: hasGit ? (verifiedCommits ? 100 : 80) : 70,
+            score: hasGit ? (hasSignedCommits ? 100 : 80) : 70,
             notes: hasGit
-              ? `System acceptance checked. Git repository detected. Last commit: ${gitInfo.latestCommit.substring(0, 7)} by ${gitInfo.author}. Signed commits: ${gitInfo.signedCommitsCount || 0}.`
+              ? `System acceptance checked. Git repository detected. Last commit: ${gitInfo.latestCommit.substring(0, 7)} by ${gitInfo.author}. Signed commits: ${gitInfo.signedCommitsCount || 0} (signatures not verified).`
               : "Local workspace analyzed. Version control details must be integrated for formal audit report."
           };
         }
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <span class="score-text">Score: <strong>${ev.score}%</strong></span>
         </div>
-        <p class="audit-notes"><em>Audit Notes:</em> ${ev.notes}</p>
+        <p class="audit-notes"><em>Audit Notes:</em> ${escapeHtml(ev.notes)}</p>
       `;
       controlsContainer.appendChild(card);
     });
