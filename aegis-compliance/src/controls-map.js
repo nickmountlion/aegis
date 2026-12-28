@@ -51,12 +51,12 @@ export const ISO27001_CONTROLS = {
     ],
     evaluate: (scanMeta, issues, gitInfo = {}) => {
       const hasGit = !!gitInfo.latestCommit;
-      const verifiedCommits = gitInfo.signedCommitsCount > 0;
+      const hasSignedCommits = gitInfo.signedCommitsCount > 0;
       return {
         status: hasGit ? "COMPLIANT" : "COMPLIANT (Local mode, git audit details missing)",
-        score: hasGit ? (verifiedCommits ? 100 : 80) : 70,
+        score: hasGit ? (hasSignedCommits ? 100 : 80) : 70,
         notes: hasGit
-          ? `System acceptance checked. Git repository detected. Last commit: ${gitInfo.latestCommit.substring(0, 7)} by ${gitInfo.author}. Signed commits detected: ${gitInfo.signedCommitsCount || 0}.`
+          ? `System acceptance checked. Git repository detected. Last commit: ${gitInfo.latestCommit.substring(0, 7)} by ${gitInfo.author}. Signed commits: ${gitInfo.signedCommitsCount || 0} (signatures not verified).`
           : "Local codebase analyzed. Access and modification logs should be integrated with version control for maximum compliance score."
       };
     }

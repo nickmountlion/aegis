@@ -3,7 +3,7 @@ import { ISO27001_CONTROLS } from './controls-map.js';
 /**
  * Generate standard Markdown report
  * @param {Object} scanResults - Results from aegis-scanner
- * @param {Object} gitInfo - Mock or real git metadata
+ * @param {Object} gitInfo - Git facts from readGitInfo
  * @returns {string} Markdown document
  */
 export function generateMarkdownReport(scanResults, gitInfo = {}) {
@@ -58,7 +58,7 @@ export function generateMarkdownReport(scanResults, gitInfo = {}) {
 /**
  * Generate premium HTML report with custom CSS
  * @param {Object} scanResults - Results from aegis-scanner
- * @param {Object} gitInfo - Mock or real git metadata
+ * @param {Object} gitInfo - Git facts from readGitInfo
  * @returns {string} Complete HTML page
  */
 export function generateHTMLReport(scanResults, gitInfo = {}) {
@@ -102,7 +102,7 @@ export function generateHTMLReport(scanResults, gitInfo = {}) {
           </div>
           <span class="score-text">Score: <strong>${evalResult.score}%</strong></span>
         </div>
-        <p class="audit-notes"><em>Audit Verdict Note:</em> ${evalResult.notes}</p>
+        <p class="audit-notes"><em>Audit Verdict Note:</em> ${escapeHtml(evalResult.notes)}</p>
       </div>
     `;
   }).join('');

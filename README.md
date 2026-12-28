@@ -92,7 +92,7 @@ Open **[http://localhost:3000/](http://localhost:3000/)** in your browser. From 
 ## 🧪 Self-Test Verification
 The repository contains a pre-configured `mock-project` with test vulnerability patterns to verify the scanner. You can run the self-test suite:
 ```bash
-node test-run.js
+npm test
 ```
 
 ---
