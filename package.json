@@ -14,7 +14,7 @@
     "scan": "node aegis-cli/bin/aegis.js scan",
     "evidence": "node aegis-cli/bin/aegis.js evidence",
     "start": "node aegis-cli/bin/aegis.js dashboard",
-    "test": "node test-run.js && node --test test/aegis.test.js"
+    "test": "node test-run.js && node --test test/aegis.test.js test/core.test.js"
   },
   "dependencies": {
     "commander": "^11.1.0",
