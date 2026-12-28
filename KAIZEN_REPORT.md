@@ -39,3 +39,11 @@
 2. **Real Git Metadata + SARIF 2.1.0:** Replace mocked `gitInfo` in `aegis-cli/bin/aegis.js` with `git log` inspection and emit SARIF 2.1.0 for GitHub Code Scanning upload.
 3. **Fix `SEC-005` & Deduplicate UI Scoring:** Expand DB URI password character class to match special chars (`!`, `$`, etc.) and consume backend-evaluated control scores in `aegis-dashboard/app.js`.
 4. **Upgrade Jest & License Metadata:** Evaluate Jest v30+ upgrade to clear the 6 dev-only `deepmerge` advisories, and add `"license": "MIT"` + maintainer name in `package.json` and `LICENSE`.
+
+## 5. Update, 2026-12-28
+
+The sections above record the November review. Since then, #2 changed these points:
+
+- **jest is removed.** The two tests from this review now run on Node's own test runner, and `npm audit` reports 0 vulnerabilities.
+- **Git metadata is real.** The reports read the scanned repository instead of placeholder values.
+- **The dashboard listens on this computer only.** Tests cover its HTTP responses; it still hasn't been tested in a browser.

@@ -14,14 +14,11 @@
     "scan": "node aegis-cli/bin/aegis.js scan",
     "evidence": "node aegis-cli/bin/aegis.js evidence",
     "start": "node aegis-cli/bin/aegis.js dashboard",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node test-run.js && node --test test/aegis.test.js test/core.test.js"
   },
   "dependencies": {
     "commander": "^11.1.0",
     "picocolors": "^1.0.0"
-  },
-  "devDependencies": {
-    "jest": "^29.7.0"
   },
   "private": true
 }

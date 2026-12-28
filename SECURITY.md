@@ -19,6 +19,6 @@ Please **do not** open public GitHub issues for suspected security vulnerabiliti
 
 ## Operational & Fixture Disclaimers
 
-- **Local Dashboard Binding:** `aegis dashboard` is designed for local workstation use (`http://localhost:3000`) and should not be exposed directly to untrusted networks without authentication and TLS.
+- **Local Dashboard Binding:** `aegis dashboard` listens on `127.0.0.1` only (`http://localhost:3000`) and has no login. Don't forward it to a network without adding authentication and TLS.
 - **Synthetic Test Fixtures:** Files under `mock-project/` intentionally contain fake credentials and vulnerable patterns (such as the standard AWS documentation example key `AKIAIOSFODNN7EXAMPLE`) solely for scanner self-testing. Do not deploy `mock-project/` in production.
 - **No Real Secrets:** This repository must never contain production credentials, private keys, or client-specific identifiers.

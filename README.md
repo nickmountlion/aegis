@@ -68,7 +68,7 @@ In the broader **governed AI SecOps** architecture, evidence generation is desig
 2. **Compliance Mapping Agent**: Maps findings and repository metadata to ISO 27001 controls (`aegis-compliance`).
 3. **Governance Review Agent**: Validates control narratives and flags findings requiring human sign-off.
 
-**Reproducibility note:** This open-core repository implements the deterministic Stage 1 and Stage 2 engines in pure Node.js (scanning `mock-project` in ~8 ms locally). The LLM-backed multi-agent orchestration layer are **not** included in this repository. An end-to-end run of roughly 31 seconds was observed in the author's own testing of that full pipeline; it is a single observation, not a benchmark, and cannot be reproduced from this codebase alone. Note also that `aegis-cli` currently uses placeholder Git metadata rather than live `git log` inspection unless integrated externally, and outputs custom JSON (`evidence_payload.json`) rather than SARIF 2.1.0.
+**Reproducibility note:** This open-core repository implements the deterministic Stage 1 and Stage 2 engines in pure Node.js (scanning `mock-project` in ~8 ms locally). The LLM-backed multi-agent orchestration layer is **not** included in this repository. An end-to-end run of roughly 31 seconds was observed in the author's own testing of that full pipeline; it is a single observation, not a benchmark, and cannot be reproduced from this codebase alone. Commit facts in the evidence come from the scanned repository's own history; commit signatures are counted, not verified. `aegis-cli` outputs custom JSON (`evidence_payload.json`) rather than SARIF 2.1.0.
 
 ## Security & Confidentiality
 

@@ -26,11 +26,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Jest unit tests
+      - name: Run self-test and unit tests
         run: npm test
-
-      - name: Run self-test smoke verification
-        run: node test-run.js
 
       - name: Run CLI scan smoke check
         run: node aegis-cli/bin/aegis.js scan ./mock-project --json > /dev/null
